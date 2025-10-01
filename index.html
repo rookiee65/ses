@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>🎵 Ses Harmanlayıcı</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+    }
+    h1 {
+      margin-bottom: 30px;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .box {
+      flex: 1 1 250px;
+      background: white;
+      color: #333;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+    .box:hover {
+      transform: translateY(-5px);
+    }
+    input[type="file"] {
+      margin: 10px 0;
+    }
+    input[type="range"] {
+      width: 100%;
+    }
+    button {
+      padding: 12px 25px;
+      margin: 20px 10px 0 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2575fc;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #1a5ed6;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎶 Modern Ses Harmanlayıcı</h1>
+  <div class="container">
+    <div class="box">
+      <h3>Ses 1</h3>
+      <input type="file" id="audio1" accept="audio/*"><br>
+      <label>Ses Seviyesi</label>
+      <input type="range" id="vol1" min="0" max="1" step="0.01" value="0.5">
+    </div>
+    <div class="box">
+      <h3>Ses 2</h3>
+      <input type="file" id="audio2" accept="audio/*"><br>
+      <label>Ses Seviyesi</label>
+      <input type="range" id="vol2" min="0" max="1" step="0.01" value="0.5">
+    </div>
+    <div class="box">
+      <h3>Ses 3</h3>
+      <input type="file" id="audio3" accept="audio/*"><br>
+      <label>Ses Seviyesi</label>
+      <input type="range" id="vol3" min="0" max="1" step="0.01" value="0.5">
+    </div>
+  </div>
+  <div>
+    <button onclick="playMix()">▶ Sesleri Harmanla</button>
+    <button onclick="stopMix()">⏹ Durdur</button>
+  </div>
+
+  <script>
+    let audioA = null;
+    let audioB = null;
+    let audioC = null;
+
+    function playMix() {
+      const file1 = document.getElementById("audio1").files[0];
+      const file2 = document.getElementById("audio2").files[0];
+      const file3 = document.getElementById("audio3").files[0];
+
+      if (!file1 && !file2 && !file3) {
+        alert("Lütfen en az bir ses dosyası seçin!");
+        return;
+      }
+
+      stopMix(); // önce çalanları durdur
+
+      if (file1) {
+        audioA = new Audio(URL.createObjectURL(file1));
+        audioA.volume = document.getElementById("vol1").value;
+        audioA.play();
+        document.getElementById("vol1").addEventListener("input", () => {
+          if (audioA) audioA.volume = document.getElementById("vol1").value;
+        });
+      }
+      if (file2) {
+        audioB = new Audio(URL.createObjectURL(file2));
+        audioB.volume = document.getElementById("vol2").value;
+        audioB.play();
+        document.getElementById("vol2").addEventListener("input", () => {
+          if (audioB) audioB.volume = document.getElementById("vol2").value;
+        });
+      }
+      if (file3) {
+        audioC = new Audio(URL.createObjectURL(file3));
+        audioC.volume = document.getElementById("vol3").value;
+        audioC.play();
+        document.getElementById("vol3").addEventListener("input", () => {
+          if (audioC) audioC.volume = document.getElementById("vol3").value;
+        });
+      }
+    }
+
+    function stopMix() {
+      if (audioA) { audioA.pause(); audioA = null; }
+      if (audioB) { audioB.pause(); audioB = null; }
+      if (audioC) { audioC.pause(); audioC = null; }
+    }
+  </script>
+</body>
+</html>
